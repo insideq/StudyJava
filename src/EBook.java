@@ -12,11 +12,11 @@ public class EBook extends Book implements Loanable {
 
     @Override
     public void borrow() {
-        System.out.printf("Книга %s выдана читателю", getName());
+        System.out.printf("Книга \"%s\" выдана читателю\n", getName());
     }
 
     @Override
     public void returnBook() {
-        System.out.printf("Книга %s возвращена в библиотеку", getName());
+        System.out.printf("Книга \"%s\" возвращена в библиотеку", getName());
     }
 }
