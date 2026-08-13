@@ -13,16 +13,16 @@ public class Library {
 
     static Book[] findByAuthor(Book[] books, String author) {
         int count = 0;
-        for (int i = 0; i < books.length; i++) {
-            if(books[i].getAuthor().equals(author)){
+        for (Book book : books) {
+            if (book.getAuthor().equals(author)) {
                 count++;
             }
         }
         Book[] bookWithAuthor = new Book[count];
         int index = 0;
-        for (int i = 0; i < books.length; i++) {
-            if(books[i].getAuthor().equals(author)){
-                bookWithAuthor[index] = books[i];
+        for (Book book : books) {
+            if (book.getAuthor().equals(author)) {
+                bookWithAuthor[index] = book;
                 index++;
             }
         }
@@ -31,16 +31,16 @@ public class Library {
 
     static Book[] findByYear(Book[] books, int year) {
         int count = 0;
-        for (int i = 0; i < books.length; i++) {
-            if(books[i].getYear() >= year){
+        for (Book book : books) {
+            if (book.getYear() >= year) {
                 count++;
             }
         }
         Book[] bookWithYear = new Book[count];
         int index = 0;
-        for (int i = 0; i < books.length; i++) {
-            if(books[i].getYear() >= year){
-                bookWithYear[index] = books[i];
+        for (Book book : books) {
+            if (book.getYear() >= year) {
+                bookWithYear[index] = book;
                 index++;
             }
         }

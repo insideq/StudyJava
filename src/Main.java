@@ -44,10 +44,10 @@ public class Main {
                 String code = scanner.nextLine();
                 Book[] resultISBN = Library.catalog;
 
-                for (int i = 0; i < resultISBN.length; i++) {
-                    if (code.equals(resultISBN[i].getIsbn())) {
-                        System.out.println(resultISBN[i].getIsbn() + " " + resultISBN[i].getName());
-                        ((Loanable)resultISBN[i]).borrow();
+                for (Book book : resultISBN) {
+                    if (code.equals(book.getIsbn())) {
+                        System.out.println(book.getIsbn() + " " + book.getName());
+                        ((Loanable) book).borrow();
                         return;
                     }
                 }
