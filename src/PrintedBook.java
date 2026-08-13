@@ -1,13 +1,13 @@
 public class PrintedBook extends Book implements Loanable {
-    double fileSizeMb;
+    int pageCount;
 
-    public PrintedBook(String isbn, String name, String author, int year, double fileSizeMb) {
+    public PrintedBook(String isbn, String name, String author, int year, int pageCount) {
         super(isbn, name, author, year);
-        this.fileSizeMb = fileSizeMb;
+        this.pageCount = pageCount;
     }
 
-    double getFileSizeMb() {
-        return fileSizeMb;
+    double getPageCount() {
+        return pageCount;
     }
 
     @Override

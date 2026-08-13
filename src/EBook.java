@@ -1,12 +1,22 @@
-public class EBook extends Book {
-    int pageCount;
+public class EBook extends Book implements Loanable {
+    double fileSizeMb;
 
-    public EBook(String isbn, String name, String author, int year, int pageCount) {
+    public EBook(String isbn, String name, String author, int year, double fileSizeMb) {
         super(isbn, name, author, year);
-        this.pageCount= pageCount;
+        this.fileSizeMb= fileSizeMb;
     }
 
-    int getPageCount() {
-        return pageCount;
+    double getfileSizeMb() {
+        return fileSizeMb;
+    }
+
+    @Override
+    public void borrow() {
+        System.out.printf("Книга %s выдана читателю", getName());
+    }
+
+    @Override
+    public void returnBook() {
+        System.out.printf("Книга %s возвращена в библиотеку", getName());
     }
 }
