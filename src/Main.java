@@ -26,14 +26,20 @@ public class Main {
                     System.out.println("Введите сумму для снятия:");
                     double sum = scanner.nextInt();
                     scanner.nextLine();
+                    boolean found = false;
                     for (Account account : accounts){
-                        if (number.equals(account.getAccountNumber())){
-                            account.withdraw(sum);
-                            break;
-                        } else {
-                            System.out.println("Аккаунта с таким номером нет");
+                        if (account != null && number.equals(account.getAccountNumber())){
+                            found = true;
+                            if (account.withdraw(sum)){
+                                System.out.println("Снятие успешно. Новый баланс: " + account.getBalance());
+                            } else {
+                                System.out.println("Недостаточно средств");
+                            }
                             break;
                         }
+                    }
+                    if (!found) {
+                        System.out.println("Аккаунта с таким номером нет");
                     }
                     break;
                 case 2:
@@ -44,12 +50,19 @@ public class Main {
                     System.out.println("Введите сумму перевода:");
                     double amount = scanner.nextInt();
                     scanner.nextLine();
-                    Bank.transfer(accounts, sender, recipient, amount);
+                    if (Bank.transfer(accounts, sender, recipient, amount)){
+                        System.out.println("Перевод успешен");
+                    } else {
+                        System.out.println("Перевод не удался");
+                    }
                     break;
                 case 3:
                     for (Account account : accounts){
                         System.out.printf("Номер: %s Баланс: %.2f %n", account.getAccountNumber(), account.getBalance());
                     }
+                    break;
+                case 0:
+                    running = false;
                     break;
             }
         }

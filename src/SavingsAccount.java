@@ -4,7 +4,7 @@ public class SavingsAccount extends Account{
     }
 
     public void applyInterest(double rate){
-        rate = rate / 100;
-        setBalance(getBalance() * rate);
+        double interest = getBalance() * (rate / 100);
+        setBalance(getBalance() + interest);
     }
 }

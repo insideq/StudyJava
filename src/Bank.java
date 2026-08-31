@@ -5,25 +5,26 @@ public class Bank {
         Account sender = null;
         Account recipient = null;
         for(Account account : accounts){
-            if(account.getAccountNumber().equals(fromNumber)){
+            if(account != null && account.getAccountNumber().equals(fromNumber)){
                 sender = account;
-                System.out.println("В цикле " + sender.getAccountNumber());
                 break;
-            } else {
-                System.out.println("Отправителя с таким номером не существует");
-            }
-            if(account.getAccountNumber().equals(toNumber)){
-                recipient = account;
-                System.out.println("В цикле " + recipient.getAccountNumber());
-                break;
-            } else {
-                System.out.println("Получателя с таким номером не существует");
             }
         }
-        System.out.println("Вне цикла " + sender.getAccountNumber());
-        System.out.println("Вне цикла " + recipient.getAccountNumber());
-        if (sender.getBalance() > amount){
-            sender.withdraw(amount);
+        if (sender == null){
+            System.out.println("Отправителя с таким номером не существует");
+            return false;
+        }
+        for (Account account : accounts) {
+            if(account != null && account.getAccountNumber().equals(toNumber)){
+                recipient = account;
+                break;
+            }
+        }
+        if (recipient == null){
+            System.out.println("Получателя с таким номером не существует");
+            return false;
+        }
+        if (sender.withdraw(amount)){
             recipient.deposit(amount);
             return true;
         } else {
